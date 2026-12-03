@@ -11,6 +11,11 @@ public class ReservaService {
     }
 
     public String registrarHabitacion(String habitacion, String cliente, LocalDate fechaReserva) {
+        if (habitacion == null || habitacion.isBlank()
+                || cliente == null || cliente.isBlank()
+                || fechaReserva == null) {
+            return "Debe ingresar los datos requeridos";
+        }
         return "";
     }
 }
