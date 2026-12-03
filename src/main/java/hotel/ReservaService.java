@@ -26,6 +26,7 @@ public class ReservaService {
         if (!fechaReserva.isAfter(LocalDate.now())) {
             return "La fecha de reserva debe ser futura";
         }
-        return "";
+        reservaRepository.guardar(habitacion, cliente, fechaReserva);
+        return "Reserva exitosa";
     }
 }
