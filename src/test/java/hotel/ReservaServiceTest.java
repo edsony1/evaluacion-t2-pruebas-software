@@ -51,4 +51,15 @@ class ReservaServiceTest {
 
         assertEquals("Recuerde que el nombre del cliente debe contener al menos cuatro caracteres", resultado);
     }
+
+    @Test
+    void test4_fechaNoFuturaDebeMostrarMensajeError() {
+        String resultado = reservaService.registrarHabitacion(
+                "101",
+                "Carlos Perez",
+                LocalDate.now()
+        );
+
+        assertEquals("La fecha de reserva debe ser futura", resultado);
+    }
 }
