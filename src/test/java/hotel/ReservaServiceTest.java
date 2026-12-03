@@ -29,4 +29,15 @@ class ReservaServiceTest {
 
         assertEquals("Debe ingresar los datos requeridos", resultado);
     }
+
+    @Test
+    void test2_habitacionInvalidaDebeMostrarMensajeError() {
+        String resultado = reservaService.registrarHabitacion(
+                "401",
+                "Carlos Perez",
+                LocalDate.now().plusDays(1)
+        );
+
+        assertEquals("Ingrese una habitación valida", resultado);
+    }
 }
