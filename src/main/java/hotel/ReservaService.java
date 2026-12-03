@@ -19,6 +19,10 @@ public class ReservaService {
         if (!habitacion.matches("[1-3][0-9]{2}")) {
             return "Ingrese una habitación valida";
         }
+        long letras = cliente.chars().filter(Character::isLetter).count();
+        if (letras < 4) {
+            return "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
+        }
         return "";
     }
 }
