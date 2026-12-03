@@ -23,6 +23,9 @@ public class ReservaService {
         if (letras < 4) {
             return "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
         }
+        if (!fechaReserva.isAfter(LocalDate.now())) {
+            return "La fecha de reserva debe ser futura";
+        }
         return "";
     }
 }
